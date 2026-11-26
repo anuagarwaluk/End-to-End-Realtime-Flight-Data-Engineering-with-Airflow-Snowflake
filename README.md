@@ -1,0 +1,2 @@
+# End-to-End-Realtime-Flight-Data-Engineering-with-Airflow-Snowflake
+This project implements an end-to-end flight data engineering pipeline using Apache Airflow for orchestration and Snowflake as the data warehouse, following a medallion architecture pattern with bronze, silver, and gold data layers.  Built with Python scripts for each layer and Docker Compose for containerized deployment with real-time analytics.
