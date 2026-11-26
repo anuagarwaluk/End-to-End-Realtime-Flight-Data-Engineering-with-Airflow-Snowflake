@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 860" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <linearGradient id="bronzeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c2410c"/><stop offset="1" stop-color="#9a3412"/>
+    </linearGradient>
+    <linearGradient id="silverGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#64748b"/><stop offset="1" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ca8a04"/><stop offset="1" stop-color="#a16207"/>
+    </linearGradient>
+    <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="dashGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#1e40af"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1480" height="860" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="740" y="52" text-anchor="middle" font-size="30" font-weight="700" fill="#0f172a">Real-Time Flight Data Medallion Pipeline</text>
+  <text x="740" y="82" text-anchor="middle" font-size="17" fill="#475569">Apache Airflow  ·  Docker Compose  ·  Snowflake</text>
+  <line x1="420" y1="100" x2="1060" y2="100" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Data source -->
+  <g>
+    <rect x="50" y="300" width="220" height="150" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+    <rect x="50" y="300" width="220" height="40" rx="12" fill="#334155"/>
+    <rect x="50" y="326" width="220" height="14" fill="#334155"/>
+    <text x="160" y="326" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">DATA SOURCE</text>
+    <text x="160" y="372" text-anchor="middle" font-size="16" font-weight="600" fill="#0f172a">OpenSky Network API</text>
+    <text x="160" y="398" text-anchor="middle" font-size="13" fill="#475569">/api/states/all</text>
+    <text x="160" y="422" text-anchor="middle" font-size="13" fill="#475569">Live flight states (JSON)</text>
+  </g>
+
+  <!-- Airflow orchestration container -->
+  <g>
+    <rect x="330" y="150" width="760" height="560" rx="16" fill="#eef2ff" stroke="#6366f1" stroke-width="2" stroke-dasharray="8 5"/>
+    <text x="710" y="188" text-anchor="middle" font-size="18" font-weight="700" fill="#3730a3">APACHE AIRFLOW  ·  DAG: flights_ops_medallion_pipe</text>
+    <text x="710" y="212" text-anchor="middle" font-size="13" fill="#4f46e5">Schedule: every 30 minutes (*/30 * * * *)  ·  runs on Docker Compose with PostgreSQL metadata DB</text>
+
+    <!-- Bronze -->
+    <rect x="380" y="250" width="300" height="130" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+    <rect x="380" y="250" width="300" height="36" rx="10" fill="url(#bronzeGrad)"/>
+    <rect x="380" y="274" width="300" height="12" fill="#9a3412"/>
+    <text x="530" y="274" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">1 · BRONZE — Raw Ingestion</text>
+    <text x="530" y="312" text-anchor="middle" font-size="13" fill="#0f172a">Task: bronze_ingest</text>
+    <text x="530" y="334" text-anchor="middle" font-size="12.5" fill="#475569">Fetch API response, save raw JSON</text>
+    <text x="530" y="356" text-anchor="middle" font-size="12.5" font-family="Consolas, monospace" fill="#9a3412">/data/bronze/flights_&lt;ts&gt;.json</text>
+
+    <!-- Silver -->
+    <rect x="740" y="250" width="300" height="130" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+    <rect x="740" y="250" width="300" height="36" rx="10" fill="url(#silverGrad)"/>
+    <rect x="740" y="274" width="300" height="12" fill="#475569"/>
+    <text x="890" y="274" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">2 · SILVER — Clean &amp; Select</text>
+    <text x="890" y="312" text-anchor="middle" font-size="13" fill="#0f172a">Task: silver_transform</text>
+    <text x="890" y="334" text-anchor="middle" font-size="12.5" fill="#475569">Parse JSON, keep icao24, country,</text>
+    <text x="890" y="352" text-anchor="middle" font-size="12.5" fill="#475569">velocity, on_ground → CSV</text>
+
+    <!-- Gold -->
+    <rect x="380" y="470" width="300" height="130" rx="10" fill="#ffffff" stroke="#ca8a04" stroke-width="2"/>
+    <rect x="380" y="470" width="300" height="36" rx="10" fill="url(#goldGrad)"/>
+    <rect x="380" y="494" width="300" height="12" fill="#a16207"/>
+    <text x="530" y="494" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">3 · GOLD — Aggregate KPIs</text>
+    <text x="530" y="532" text-anchor="middle" font-size="13" fill="#0f172a">Task: gold_layer</text>
+    <text x="530" y="554" text-anchor="middle" font-size="12.5" fill="#475569">Group by origin_country: total flights,</text>
+    <text x="530" y="572" text-anchor="middle" font-size="12.5" fill="#475569">avg velocity, on-ground count</text>
+
+    <!-- Snowflake load -->
+    <rect x="740" y="470" width="300" height="130" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="740" y="470" width="300" height="36" rx="10" fill="url(#snowGrad)"/>
+    <rect x="740" y="494" width="300" height="12" fill="#0284c7"/>
+    <text x="890" y="494" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">4 · LOAD — Snowflake MERGE</text>
+    <text x="890" y="532" text-anchor="middle" font-size="13" fill="#0f172a">Task: snowflake_load</text>
+    <text x="890" y="554" text-anchor="middle" font-size="12.5" fill="#475569">Idempotent MERGE keyed on</text>
+    <text x="890" y="572" text-anchor="middle" font-size="12.5" fill="#475569">window_start + origin_country</text>
+
+    <!-- XCom note -->
+    <text x="710" y="668" text-anchor="middle" font-size="12.5" fill="#6366f1" font-style="italic">File paths passed between tasks via Airflow XComs</text>
+
+    <!-- arrows inside DAG -->
+    <line x1="680" y1="315" x2="732" y2="315" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <path d="M 890 380 L 890 425 L 530 425 L 530 462" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+    <line x1="680" y1="535" x2="732" y2="535" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Snowflake warehouse -->
+  <g>
+    <rect x="1150" y="230" width="280" height="160" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="1150" y="230" width="280" height="40" rx="12" fill="url(#snowGrad)"/>
+    <rect x="1150" y="256" width="280" height="14" fill="#0284c7"/>
+    <text x="1290" y="256" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">SNOWFLAKE</text>
+    <text x="1290" y="300" text-anchor="middle" font-size="14" font-weight="600" fill="#0f172a">Cloud Data Warehouse</text>
+    <text x="1290" y="328" text-anchor="middle" font-size="12.5" font-family="Consolas, monospace" fill="#0369a1">FLIGHTS.FLIGHTS_SCHEMA</text>
+    <text x="1290" y="348" text-anchor="middle" font-size="12.5" font-family="Consolas, monospace" fill="#0369a1">.FLIGHT_TABLE</text>
+    <text x="1290" y="374" text-anchor="middle" font-size="12" fill="#475569">Airflow conn: flight_snowflake</text>
+  </g>
+
+  <!-- Dashboard -->
+  <g>
+    <rect x="1150" y="470" width="280" height="190" rx="12" fill="#ffffff" stroke="#1e40af" stroke-width="2"/>
+    <rect x="1150" y="470" width="280" height="40" rx="12" fill="url(#dashGrad)"/>
+    <rect x="1150" y="496" width="280" height="14" fill="#1e40af"/>
+    <text x="1290" y="496" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">ANALYTICS DASHBOARD</text>
+    <text x="1175" y="542" font-size="13" fill="#0f172a">•  Top 5 countries by flights</text>
+    <text x="1175" y="566" font-size="13" fill="#0f172a">•  Fastest average flights</text>
+    <text x="1175" y="590" font-size="13" fill="#0f172a">•  Total flights &amp; active countries</text>
+    <text x="1175" y="614" font-size="13" fill="#0f172a">•  Flight activity trend over time</text>
+    <text x="1175" y="642" font-size="12" fill="#475569" font-style="italic">Built with Snowflake worksheets</text>
+  </g>
+
+  <!-- outer arrows -->
+  <line x1="270" y1="375" x2="322" y2="375" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M 1040 535 L 1095 535 L 1095 310 L 1142 310" fill="none" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="1290" y1="390" x2="1290" y2="462" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- footer -->
+  <text x="740" y="800" text-anchor="middle" font-size="13" fill="#64748b">Bronze → Silver → Gold → Snowflake run as sequential Airflow tasks every 30 minutes</text>
+</svg>
